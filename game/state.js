@@ -72,8 +72,13 @@ export function endDay(state) {
     if (state.weather === 'Rain') bed.moisture = Math.min(1, bed.moisture + 0.4);
     if (bed.crop) {
       const crop = CROPS[bed.crop];
-      let rate = 0.35 + bed.moisture * 0.85;
-      if (season === crop.bonusSeason) rate *= 1.35;
+      const moistureBoost = bed.moisture <= 0.8
+        ? bed.moisture * 0.85
+        : 0.68 - (bed.moisture - 0.8) * 0.25;
+      let rate = 0.35 + moistureBoost;
+      const seasonGap = Math.abs(season - crop.bonusSeason);
+      if (seasonGap === 0) rate *= 1.3;
+      else if (seasonGap === 2) rate *= 0.92;
       bed.growth = Math.min(crop.days, bed.growth + rate);
     }
     bed.moisture = Math.max(0, bed.moisture - (state.weather === 'Sunny' ? 0.3 : 0.15));
