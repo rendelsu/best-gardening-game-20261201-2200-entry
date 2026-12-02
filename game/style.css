@@ -1,0 +1,4 @@
+html, body { margin: 0; padding: 0; background: #20301e; }
+#wrap { width: 960px; margin: 12px auto; }
+#garden { display: block; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.45); cursor: pointer; }
+#hint { color: #cfe3c2; font: 14px/1.4 system-ui, sans-serif; text-align: center; }
